@@ -11,6 +11,13 @@ A pixel-focused React implementation of the Educase 4-page mobile UI flow:
 - React Router DOM
 - CSS (mobile-centered layout)
 
+## Code Quality Standards
+- Shared persistence logic is centralized in `src/utils/storage.js`.
+- Route protection is isolated using `ProtectedRoute` in `src/App.jsx`.
+- Components stay single-purpose (UI only; side effects minimized).
+- Form submissions normalize user input (`trim`) before storing.
+- Comments are concise and only added where behavior is non-obvious.
+
 ## Run locally
 ```bash
 npm install

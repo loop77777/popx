@@ -1,11 +1,13 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { clearSession, getUser } from '../utils/storage';
 
 export default function AccountSettingsPage() {
   const navigate = useNavigate();
 
+  // Memoized read avoids repeated parsing on every render.
   const user = useMemo(() => {
-    const saved = JSON.parse(localStorage.getItem('educaseUser') || '{}');
+    const saved = getUser();
     return {
       fullName: saved.fullName || 'Marry Doe',
       email: saved.email || 'marrydoe@gmail.com'
@@ -13,7 +15,7 @@ export default function AccountSettingsPage() {
   }, []);
 
   const logout = () => {
-    localStorage.setItem('educaseLoggedIn', 'false');
+    clearSession();
     navigate('/signin');
   };
 

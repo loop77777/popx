@@ -4,13 +4,11 @@ import WelcomePage from './pages/WelcomePage';
 import CreateAccountPage from './pages/CreateAccountPage';
 import SignInPage from './pages/SignInPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
+import { getAuthState } from './utils/storage';
 
-function isAuthenticated() {
-  return localStorage.getItem('educaseLoggedIn') === 'true';
-}
-
+// Route guard for pages that should only be accessible after login.
 function ProtectedRoute({ children }) {
-  if (!isAuthenticated()) {
+  if (!getAuthState()) {
     return <Navigate to="/signin" replace />;
   }
 

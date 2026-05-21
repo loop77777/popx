@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getUser, saveUser, setAuthState } from '../utils/storage';
+
+const INITIAL_CREDENTIALS = { email: '', password: '' };
 
 export default function SignInPage() {
   const navigate = useNavigate();
-  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  const [credentials, setCredentials] = useState(INITIAL_CREDENTIALS);
 
   const isValid = credentials.email.trim() && credentials.password.trim();
 
@@ -16,16 +19,16 @@ export default function SignInPage() {
     event.preventDefault();
     if (!isValid) return;
 
-    const storedUser = JSON.parse(localStorage.getItem('educaseUser') || '{}');
+    const storedUser = getUser();
     const profile = {
       fullName: storedUser.fullName || 'Marry Doe',
-      email: credentials.email,
+      email: credentials.email.trim(),
       company: storedUser.company || '',
       phone: storedUser.phone || ''
     };
 
-    localStorage.setItem('educaseUser', JSON.stringify(profile));
-    localStorage.setItem('educaseLoggedIn', 'true');
+    saveUser(profile);
+    setAuthState(true);
     navigate('/account-settings');
   };
 
@@ -43,6 +46,7 @@ export default function SignInPage() {
             value={credentials.email}
             onChange={onChange}
             placeholder="Enter email address"
+            autoComplete="email"
           />
         </label>
 
@@ -54,6 +58,7 @@ export default function SignInPage() {
             value={credentials.password}
             onChange={onChange}
             placeholder="Enter password"
+            autoComplete="current-password"
           />
         </label>
 

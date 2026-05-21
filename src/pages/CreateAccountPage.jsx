@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { saveUser, setAuthState } from '../utils/storage';
+
+const INITIAL_FORM_STATE = {
+  fullName: '',
+  phone: '',
+  email: '',
+  password: '',
+  company: '',
+  agency: 'yes'
+};
 
 export default function CreateAccountPage() {
-  const [form, setForm] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    password: '',
-    company: '',
-    agency: 'yes'
-  });
+  const [form, setForm] = useState(INITIAL_FORM_STATE);
   const navigate = useNavigate();
 
   const onChange = (event) => {
@@ -19,8 +22,18 @@ export default function CreateAccountPage() {
 
   const onSubmit = (event) => {
     event.preventDefault();
-    localStorage.setItem('educaseUser', JSON.stringify(form));
-    localStorage.setItem('educaseLoggedIn', 'true');
+
+    // Normalize text values so downstream pages don't render accidental whitespace.
+    const normalizedUser = {
+      ...form,
+      fullName: form.fullName.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      company: form.company.trim()
+    };
+
+    saveUser(normalizedUser);
+    setAuthState(true);
     navigate('/account-settings');
   };
 
@@ -31,27 +44,63 @@ export default function CreateAccountPage() {
       <form className="form" onSubmit={onSubmit}>
         <label className="field">
           <span>Full Name*</span>
-          <input name="fullName" value={form.fullName} onChange={onChange} required placeholder="Marry Doe" />
+          <input
+            name="fullName"
+            value={form.fullName}
+            onChange={onChange}
+            required
+            placeholder="Marry Doe"
+            autoComplete="name"
+          />
         </label>
 
         <label className="field">
           <span>Phone number*</span>
-          <input name="phone" value={form.phone} onChange={onChange} required placeholder="Marry Doe" />
+          <input
+            name="phone"
+            value={form.phone}
+            onChange={onChange}
+            required
+            placeholder="Marry Doe"
+            autoComplete="tel"
+          />
         </label>
 
         <label className="field">
           <span>Email address*</span>
-          <input type="email" name="email" value={form.email} onChange={onChange} required placeholder="Marry Doe" />
+          <input
+            type="email"
+            name="email"
+            value={form.email}
+            onChange={onChange}
+            required
+            placeholder="Marry Doe"
+            autoComplete="email"
+          />
         </label>
 
         <label className="field">
           <span>Password*</span>
-          <input type="password" name="password" value={form.password} onChange={onChange} required placeholder="Marry Doe" />
+          <input
+            type="password"
+            name="password"
+            value={form.password}
+            onChange={onChange}
+            required
+            placeholder="Marry Doe"
+            autoComplete="new-password"
+          />
         </label>
 
         <label className="field">
           <span>Company name</span>
-          <input name="company" value={form.company} onChange={onChange} placeholder="Marry Doe" />
+          <input
+            name="company"
+            value={form.company}
+            onChange={onChange}
+            placeholder="Marry Doe"
+            autoComplete="organization"
+          />
         </label>
 
         <fieldset className="radio-group">
