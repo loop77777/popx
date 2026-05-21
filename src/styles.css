@@ -17,48 +17,52 @@ body {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: radial-gradient(circle at top, #eef0ff 0%, #f5f6fb 45%, #f0f1f5 100%);
+  background: #eef0f3;
 }
 
 .mobile-frame {
   width: min(100%, 375px);
   min-height: 812px;
-  background: #ffffff;
-  border: 1px solid #e7e8ec;
-  box-shadow: 0 20px 40px rgba(29, 34, 38, 0.08);
+  background: #f7f8f9;
+  border: 1px solid #dfe1e5;
+  box-shadow: 0 16px 34px rgba(24, 28, 34, 0.09);
   overflow: hidden;
   position: relative;
 }
 
 .page {
-  padding: 32px 20px;
+  padding: 40px 20px 28px;
   min-height: 812px;
   display: flex;
   flex-direction: column;
+  background: #f7f8f9;
 }
 
 .page-bottom {
   justify-content: flex-end;
   gap: 10px;
+  padding-bottom: 36px;
 }
 
 .page-muted {
-  background: #f7f8fa;
   padding: 0;
 }
 
 .title {
   font-size: 28px;
-  line-height: 1.15;
+  line-height: 1.2;
   margin: 0;
   color: #1d2226;
   max-width: 260px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
 }
 
 .muted {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 18px;
-  color: #75787c;
+  line-height: 1.45;
+  color: #7b8087;
   max-width: 285px;
 }
 
@@ -66,7 +70,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 26px;
 }
 
 .btn {
@@ -74,7 +78,7 @@ body {
   border-radius: 6px;
   min-height: 46px;
   padding: 12px 16px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
@@ -97,27 +101,29 @@ body {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 26px;
+  gap: 16px;
+  margin-top: 28px;
   flex: 1;
 }
 
 .signin-form {
-  margin-top: 20px;
+  margin-top: 24px;
+  gap: 14px;
 }
 
 .field {
   position: relative;
-  border: 1.5px solid #cbcbcb;
+  border: 1.2px solid #cbcbcb;
   border-radius: 6px;
-  padding: 11px 12px 10px;
+  padding: 10px 12px;
+  background: #fff;
 }
 
 .field span {
   position: absolute;
   top: -10px;
   left: 9px;
-  background: #fff;
+  background: #f7f8f9;
   padding: 0 6px;
   font-size: 13px;
   color: #6c25ff;
@@ -131,6 +137,7 @@ body {
   font-size: 14px;
   color: #1d2226;
   background: transparent;
+  padding: 0;
 }
 
 .field input::placeholder {
@@ -173,18 +180,18 @@ body {
 
 .topbar {
   background: #fff;
-  border-bottom: 1px solid #e1e3e6;
+  border-bottom: 1px solid #e7e7e7;
   font-size: 18px;
   font-weight: 500;
-  padding: 26px 20px 18px;
+  padding: 28px 20px 18px;
 }
 
 .profile-card {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   align-items: center;
   background: #fff;
-  padding: 26px 20px 14px;
+  padding: 28px 20px 14px;
 }
 
 .avatar-wrap {
@@ -201,7 +208,7 @@ body {
 .camera-badge {
   position: absolute;
   right: -2px;
-  bottom: -1px;
+  bottom: -2px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -209,27 +216,28 @@ body {
   color: #fff;
   display: inline-grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .profile-card h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .profile-card p {
   margin: 5px 0 0;
   font-size: 14px;
+  color: #353535;
 }
 
 .description {
   margin: 0;
-  padding: 0 20px 20px;
+  padding: 0 20px 22px;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   background: #fff;
-  border-bottom: 1px dashed #cbcbcb;
+  border-bottom: 1px dashed #d2d3d7;
 }
 
 .logout {
