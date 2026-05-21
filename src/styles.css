@@ -31,7 +31,7 @@ body {
 }
 
 .page {
-  padding: 40px 20px 28px;
+  padding: 40px 20px 30px;
   min-height: 812px;
   display: flex;
   flex-direction: column;
@@ -40,8 +40,8 @@ body {
 
 .page-bottom {
   justify-content: flex-end;
-  gap: 10px;
-  padding-bottom: 36px;
+  gap: 12px;
+  padding-bottom: 32px;
 }
 
 .page-muted {
@@ -49,7 +49,7 @@ body {
 }
 
 .title {
-  font-size: 28px;
+  font-size: 27px;
   line-height: 1.2;
   margin: 0;
   color: #1d2226;
@@ -59,8 +59,8 @@ body {
 }
 
 .muted {
-  margin: 12px 0 0;
-  font-size: 18px;
+  margin: 10px 0 0;
+  font-size: 17px;
   line-height: 1.45;
   color: #7b8087;
   max-width: 285px;
@@ -70,7 +70,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .btn {
@@ -78,7 +78,7 @@ body {
   border-radius: 6px;
   min-height: 46px;
   padding: 12px 16px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
@@ -101,13 +101,13 @@ body {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 28px;
+  gap: 15px;
+  margin-top: 26px;
   flex: 1;
 }
 
 .signin-form {
-  margin-top: 24px;
+  margin-top: 22px;
   gap: 14px;
 }
 
@@ -115,13 +115,13 @@ body {
   position: relative;
   border: 1.2px solid #cbcbcb;
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 11px 12px 9px;
   background: #fff;
 }
 
 .field span {
   position: absolute;
-  top: -10px;
+  top: -9px;
   left: 9px;
   background: #f7f8f9;
   padding: 0 6px;
@@ -134,14 +134,14 @@ body {
   width: 100%;
   border: none;
   outline: none;
-  font-size: 14px;
+  font-size: 13px;
   color: #1d2226;
   background: transparent;
   padding: 0;
 }
 
 .field input::placeholder {
-  color: #8f9398;
+  color: #9ea3aa;
 }
 
 .radio-group {
@@ -151,13 +151,13 @@ body {
 }
 
 .radio-group legend {
-  font-size: 14px;
-  margin-bottom: 10px;
+  font-size: 13px;
+  margin-bottom: 11px;
 }
 
 .radio-group label {
-  margin-right: 24px;
-  font-size: 14px;
+  margin-right: 22px;
+  font-size: 13px;
 }
 
 .radio-group input {
@@ -183,7 +183,7 @@ body {
   border-bottom: 1px solid #e7e7e7;
   font-size: 18px;
   font-weight: 500;
-  padding: 28px 20px 18px;
+  padding: 26px 20px 18px;
 }
 
 .profile-card {
@@ -191,7 +191,7 @@ body {
   gap: 16px;
   align-items: center;
   background: #fff;
-  padding: 28px 20px 14px;
+  padding: 26px 20px 12px;
 }
 
 .avatar-wrap {
@@ -223,6 +223,7 @@ body {
 .profile-card h3 {
   margin: 0;
   font-size: 15px;
+  font-weight: 600;
 }
 
 .profile-card p {
@@ -233,11 +234,13 @@ body {
 
 .description {
   margin: 0;
-  padding: 0 20px 22px;
-  font-size: 14px;
-  line-height: 1.5;
+  padding: 0 20px 24px;
+  font-size: 13px;
+  line-height: 1.52;
   background: #fff;
+  border-top: 1px solid #f0f1f3;
   border-bottom: 1px dashed #d2d3d7;
+  color: #51555a;
 }
 
 .logout {
